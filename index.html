@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1826">
+<title>KYL 스테이 통합 운영 (7호실)</title>
+<style>
+  /* ── tokens ───────────────────────────────────────────── */
+  :root{
+    color-scheme: light;
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --bg:#F3F0E9;
+    --bg2:#EAE5DA;
+    --surface:#FFFFFF;
+    --surface2:#FAF7F1;
+    --ink:#0D1926;
+    --ink2:#40505F;
+    --muted:#7B8694;
+    --line:rgba(13,25,38,.12);
+    --line2:rgba(13,25,38,.07);
+    --navy:#0B1826;
+    --navy2:#132437;
+    --onnavy:#F2EFE8;
+    --emerald:#0E7A58;
+    --emerald-bg:rgba(14,122,88,.10);
+    --amber:#9E6410;
+    --amber-bg:rgba(158,100,16,.13);
+    --azure:#2A608E;
+    --azure-bg:rgba(42,96,142,.10);
+    --muted-bg:rgba(123,134,148,.13);
+    --shadow:0 1px 2px rgba(13,25,38,.05), 0 10px 26px -20px rgba(13,25,38,.45);
+    --r:16px;
+    --safe:env(safe-area-inset-bottom, 0px);
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --bg:#080F18;
+    --bg2:#060C14;
+    --surface:#101A26;
+    --surface2:#0C1621;
+    --ink:#EDF1F4;
+    --ink2:#A8B5C2;
+    --muted:#76838F;
+    --line:rgba(255,255,255,.11);
+    --line2:rgba(255,255,255,.06);
+    --navy:#060D15;
+    --navy2:#0C1621;
+    --onnavy:#EDF1F4;
+    --emerald:#3FD3A5;
+    --emerald-bg:rgba(63,211,165,.12);
+    --amber:#EFB35C;
+    --amber-bg:rgba(239,179,92,.14);
+    --azure:#7BB6E4;
+    --azure-bg:rgba(123,182,228,.12);
+    --muted-bg:rgba(255,255,255,.07);
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 30px -22px rgba(0,0,0,.8);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --bg:#080F18; --bg2:#060C14; --surface:#101A26; --surface2:#0C1621;
+      --ink:#EDF1F4; --ink2:#A8B5C2; --muted:#76838F;
+      --line:rgba(255,255,255,.11); --line2:rgba(255,255,255,.06);
+      --navy:#060D15; --navy2:#0C1621; --onnavy:#EDF1F4;
+      --emerald:#3FD3A5; --emerald-bg:rgba(63,211,165,.12);
+      --amber:#EFB35C; --amber-bg:rgba(239,179,92,.14);
+      --azure:#7BB6E4; --azure-bg:rgba(123,182,228,.12);
+      --muted-bg:rgba(255,255,255,.07);
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 30px -22px rgba(0,0,0,.8);
+    }
+  }
+
+  /* ── base ─────────────────────────────────────────────── */
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:var(--bg)}
+  html,body{margin:0;max-width:100%;overflow-x:hidden}
+  body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--ink);
+    font-size:14px;
+    line-height:1.52;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:var(--safe);
+  }
+  h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
+  ul,ol{list-style:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+  ::selection{background:var(--emerald);color:#fff}
+
+  /* ── header ───────────────────────────────────────────── */
+  .top{
+    background:var(--navy);
+    color:var(--onnavy);
+    padding:15px 16px 13px;
+    border-bottom:1px solid rgba(255,255,255,.07);
+    background-image:radial-gradient(120% 140% at 92% -30%, rgba(63,211,165,.16), transparent 60%);
+  }
+  .top-in{display:flex;align-items:flex-start;gap:11px;min-width:0}
+  .brand{display:flex;gap:11px;align-items:center;min-width:0;flex:1}
+  .mark{flex:0 0 auto;color:rgba(242,239,232,.85)}
+  .brand-txt{min-width:0}
+  .eyebrow{
+    font:600 9px/1 var(--mono);letter-spacing:.17em;text-transform:uppercase;
+    color:rgba(242,239,232,.54);margin-bottom:6px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  .top h1{
+    font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-.02em;
+    color:var(--onnavy);white-space:nowrap;
+  }
+  .top-tools{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .proto{
+    font:600 8.5px/1 var(--mono);letter-spacing:.13em;padding:5px 6px 4px;
+    border:1px solid rgba(242,239,232,.28);border-radius:5px;color:rgba(242,239,232,.72);
+  }
+  .icon-btn{
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid rgba(242,239,232,.24);color:rgba(242,239,232,.85);font-size:13px;
+  }
+  .icon-btn:active{background:rgba(255,255,255,.1)}
+  .top-meta{
+    display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:11px;
+    font:500 10.5px/1.35 var(--mono);letter-spacing:.02em;color:rgba(242,239,232,.62);
+  }
+  .top-meta span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .top-meta .live{width:5px;height:5px;border-radius:50%;background:#4BDCAE;box-shadow:0 0 0 3px rgba(75,220,174,.16)}
+
+  /* ── tabs ─────────────────────────────────────────────── */
+  .tabbar{
+    position:sticky;top:0;z-index:40;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+    padding:8px 10px;
+  }
+  .tabs{
+    display:flex;gap:4px;padding:3px;border-radius:12px;
+    background:var(--surface);border:1px solid var(--line);
+    max-width:1160px;margin:0 auto;min-width:0;
+  }
+  .tab{
+    flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;
+    padding:9px 4px;border-radius:9px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;
+    color:var(--ink2);white-space:nowrap;transition:background .16s, color .16s;
+  }
+  .tab .ti{font-size:11px;line-height:1;filter:saturate(.85)}
+  .tab.is-on{background:var(--navy);color:var(--onnavy);box-shadow:var(--shadow)}
+  :root[data-theme="dark"] .tab.is-on{background:#1B2E44}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .tab.is-on{background:#1B2E44}
+  }
+
+  /* ── layout ───────────────────────────────────────────── */
+  main{
+    padding:14px 13px calc(34px + var(--safe));
+    max-width:1160px;margin:0 auto;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .pane[hidden]{display:none}
+  .pane{display:flex;flex-direction:column;gap:14px;animation:fade .22s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){ .pane{animation:none} }
+
+  .grid2{display:grid;gap:10px;min-width:0}
+  .rest{display:grid;gap:10px;min-width:0}
+  .guide-grid{display:grid;gap:10px;min-width:0}
+  .guide-grid .g-card{margin-top:0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-width:0;padding:1px 2px 0}
+  .sec-head h2{font-size:16.5px;font-weight:700;letter-spacing:-.02em}
+  .sec-head.mini h3{font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .lede{font-size:11.5px;color:var(--muted);margin-top:3px;font-family:var(--mono);letter-spacing:.01em}
+  .sec-sub{font:600 9.5px/1 var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase;white-space:nowrap;padding-bottom:3px}
+  .fine{
+    font-size:10px;line-height:1.55;color:var(--muted);padding:0 3px;
+    border-left:2px solid var(--line);padding-left:9px;
+  }
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+    padding:14px;box-shadow:var(--shadow);min-width:0;
+  }
+  .card-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:-.01em;margin-bottom:11px;min-width:0;
+  }
+  .card-head .tag{
+    font:600 9px/1 var(--mono);letter-spacing:.1em;color:var(--muted);
+    border:1px solid var(--line);border-radius:4px;padding:3px 5px;text-transform:uppercase;
+  }
+  .card-head .cnt{font:600 10px/1 var(--mono);color:var(--muted);letter-spacing:.04em}
+
+  /* ── KPI ──────────────────────────────────────────────── */
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px;min-width:0}
+  .kpi{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:12px 12px 11px;min-width:0;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .kpi .k-label{
+    display:flex;align-items:center;gap:5px;font:600 9px/1.3 var(--mono);
+    letter-spacing:.11em;color:var(--muted);text-transform:uppercase;
+  }
+  .kpi .k-val{
+    margin-top:8px;font:700 21px/1.1 var(--mono);letter-spacing:-.03em;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .kpi .k-val .unit{font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--ink2);margin-left:2px}
+  .kpi .k-sub{margin-top:4px;font-size:10.5px;line-height:1.4;color:var(--muted)}
+  .kpi .k-sub b{font-weight:700}
+  .kpi .k-sub b.up{color:var(--emerald)}
+  .kpi .k-sub b.down{color:var(--amber)}
+  .kpi--net{
+    grid-column:1 / -1;
+    background:
+      radial-gradient(120% 160% at 100% 0%, rgba(63,211,165,.18), transparent 58%),
+      linear-gradient(155deg, #13263B 0%, #0B1826 78%);
+    border-color:rgba(63,211,165,.24);color:#F4F1EA;
+  }
+  :root[data-theme="dark"] .kpi--net{background:linear-gradient(155deg,#122234,#0A1421);border-color:rgba(63,211,165,.28)}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .kpi--net{background:linear-gradient(155deg,#122234,#0A1421);border-color:rgba(63,211,165,.28)}
+  }
+  .kpi--net .k-label{color:rgba(244,241,234,.6)}
+  .kpi--net .k-val{font-size:29px;color:#fff}
+  .kpi--net .k-val .unit{color:rgba(244,241,234,.72)}
+  .kpi--net .k-sub{color:rgba(244,241,234,.66)}
+  .kpi--net .k-sub b.up{color:#4BDCAE}
+  .kpi--net .k-sub b.down{color:#F0B45B}
+  .net-rule{
+    position:absolute;left:0;right:0;top:0;height:2px;
+    background:linear-gradient(90deg,#3FD3A5,rgba(63,211,165,0));
+  }
+
+  /* ── rate bars ────────────────────────────────────────── */
+  .bars{display:flex;flex-direction:column;gap:9px}
+  .bar-row{min-width:0}
+  .bar-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+  .bar-top .bl{font-size:11px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar-top .bl b{font:600 9.5px/1 var(--mono);color:var(--muted);margin-right:6px;letter-spacing:.02em}
+  .bar-top .bv{font:600 11px/1 var(--mono);letter-spacing:-.02em;white-space:nowrap}
+  .bar-track{height:5px;border-radius:99px;background:var(--line2);margin-top:5px;overflow:hidden}
+  .bar-track i{display:block;height:100%;border-radius:99px;background:var(--emerald);opacity:.85}
+
+  /* ── building stack ───────────────────────────────────── */
+  .stack{display:flex;flex-direction:column;gap:5px}
+  .bldg-h{
+    display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+    font-size:10.5px;font-weight:700;margin:4px 0 3px;min-width:0;
+  }
+  .bldg-h span{font:500 8.5px/1 var(--mono);color:var(--muted);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .frow{display:flex;align-items:stretch;gap:7px;min-width:0}
+  .fl{
+    font:600 8.5px/1 var(--mono);color:var(--muted);width:28px;flex:0 0 28px;
+    display:flex;align-items:center;justify-content:flex-end;letter-spacing:.02em;
+  }
+  .cells{display:flex;gap:5px;flex:1 1 auto;min-width:0}
+  .cell{
+    flex:1 1 0;min-width:0;border-radius:8px;padding:9px 9px;text-align:left;
+    border:1px solid transparent;display:flex;align-items:center;justify-content:space-between;gap:6px;
+    transition:transform .12s;
+  }
+  .cell:active{transform:scale(.985)}
+  .cell .c-name{font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+  .cell .c-usd{font:600 9px/1 var(--mono);opacity:.8;flex:0 0 auto}
+  .cell.st-in{background:var(--emerald-bg);color:var(--emerald);border-color:rgba(14,122,88,.16)}
+  .cell.st-out{background:var(--amber-bg);color:var(--amber);border-color:rgba(158,100,16,.18)}
+  .cell.st-kyl{background:var(--azure-bg);color:var(--azure);border-color:rgba(42,96,142,.16)}
+  .cell.st-vacant{background:var(--muted-bg);color:var(--muted);border-color:var(--line2)}
+  .legend-row{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:11px;font-size:10px;color:var(--muted)}
+  .legend-row span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .lg{width:7px;height:7px;border-radius:2px;display:inline-block}
+  .lg.in{background:var(--emerald)} .lg.out{background:var(--amber)}
+  .lg.kyl{background:var(--azure)} .lg.vacant{background:var(--muted)}
+
+  /* ── rooms ────────────────────────────────────────────── */
+  .rooms{display:grid;gap:9px;min-width:0}
+  .room{
+    position:relative;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:13px 13px 12px 16px;min-width:0;box-shadow:var(--shadow);
+    transition:box-shadow .25s;
+  }
+  .room::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--st,var(--muted))}
+  .room.st-in{--st:var(--emerald)} .room.st-out{--st:var(--amber)}
+  .room.st-kyl{--st:var(--azure)} .room.st-vacant{--st:var(--muted)}
+  .room.flash{box-shadow:0 0 0 2px var(--emerald),var(--shadow)}
+  .room-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+  .rn{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .rn b{font:700 18px/1 var(--mono);letter-spacing:-.03em}
+  .rn span{font:500 9.5px/1 var(--mono);color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .room-name{display:block;margin-top:7px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+  .badge{
+    display:inline-flex;align-items:center;gap:4px;padding:4px 7px 3px;border-radius:99px;
+    font:600 9.5px/1 var(--mono);letter-spacing:.01em;white-space:nowrap;flex:0 0 auto;
+  }
+  .badge i{width:4px;height:4px;border-radius:50%;background:currentColor;flex:0 0 auto}
+  .b-in{color:var(--emerald);background:var(--emerald-bg)}
+  .b-out{color:var(--amber);background:var(--amber-bg)}
+  .b-kyl{color:var(--azure);background:var(--azure-bg)}
+  .b-vacant{color:var(--muted);background:var(--muted-bg)}
+  .room-guest{display:flex;align-items:center;gap:7px;margin-top:6px;min-width:0}
+  .cc{
+    font:600 9px/1 var(--mono);letter-spacing:.06em;padding:3px 4px 2px;border-radius:4px;
+    border:1px solid var(--line);color:var(--ink2);flex:0 0 auto;
+  }
+  .room-guest span:last-child{font-size:11.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .room-meta{margin-top:4px;font:500 10px/1.45 var(--mono);letter-spacing:-.01em;color:var(--muted);word-break:keep-all}
+  .room-meta.dim{color:var(--muted);opacity:.92;margin-top:1px}
+  .room-note{
+    margin-top:7px;font-size:10.5px;color:var(--ink2);display:flex;gap:5px;align-items:flex-start;
+    padding:5px 7px;border-radius:7px;background:var(--surface2);border:1px solid var(--line2);
+  }
+  .room-note::before{content:"›";color:var(--muted);font-weight:700}
+  .occ{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .occ-bar{flex:1 1 auto;height:3px;border-radius:99px;background:var(--line2);overflow:hidden}
+  .occ-bar i{display:block;height:100%;border-radius:99px;background:var(--st,var(--muted))}
+  .occ span{font:500 9px/1 var(--mono);color:var(--muted);white-space:nowrap}
+  .nums{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+    margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+  }
+  .nums>div{min-width:0}
+  .nums span{display:block;font:500 8.5px/1 var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+  .nums b{display:block;margin-top:4px;font:600 12.5px/1.1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .nums .net b{color:var(--emerald);font-weight:700}
+  .nums .net span{color:var(--emerald);opacity:.8}
+
+  /* ── principles ───────────────────────────────────────── */
+  .pr-list{display:flex;flex-direction:column;gap:11px}
+  .pr-list li{display:flex;gap:9px;min-width:0}
+  .pr-list b{font:600 9.5px/1 var(--mono);color:var(--emerald);letter-spacing:.06em;padding-top:2px;flex:0 0 auto}
+  .pr-list strong{display:block;font-size:12px;font-weight:700;letter-spacing:-.01em}
+  .pr-list p{font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px}
+
+  /* ── simulator ────────────────────────────────────────── */
+  .sim-row{margin-bottom:13px}
+  .sim-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .sim-head span{font-size:11.5px;color:var(--ink2)}
+  .sim-head b{font:700 13px/1 var(--mono);letter-spacing:-.02em;white-space:nowrap}
+  .sim-head b em{font-style:normal;font-size:9.5px;color:var(--muted);font-weight:500;margin-left:1px}
+  .sim-scale{display:flex;justify-content:space-between;font:500 8.5px/1 var(--mono);color:var(--muted);margin-top:-2px}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:26px;margin:2px 0 0;
+    background:transparent;display:block;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:4px;border-radius:99px;
+    background:linear-gradient(to right,var(--emerald) 0 var(--p,50%),var(--line2) var(--p,50%) 100%);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:20px;height:20px;border-radius:50%;margin-top:-8px;
+    background:var(--emerald);border:3px solid var(--surface);box-shadow:0 1px 5px rgba(0,0,0,.28);
+  }
+  input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:var(--line2)}
+  input[type=range]::-moz-range-progress{height:4px;border-radius:99px;background:var(--emerald)}
+  input[type=range]::-moz-range-thumb{
+    width:16px;height:16px;border-radius:50%;background:var(--emerald);
+    border:3px solid var(--surface);box-shadow:0 1px 5px rgba(0,0,0,.28);
+  }
+
+  .folio{
+    margin-top:4px;border:1px solid var(--line);border-radius:12px;
+    background:var(--surface2);padding:12px 12px 11px;min-width:0;
+  }
+  .folio-head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+    font:600 9px/1 var(--mono);letter-spacing:.11em;color:var(--muted);text-transform:uppercase;
+    padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:2px;
+  }
+  .folio dl>div{display:flex;align-items:baseline;gap:7px;padding:7px 0;border-bottom:1px dashed var(--line2);min-width:0}
+  .folio dt{font-size:11.5px;color:var(--ink2);flex:0 1 auto;min-width:0}
+  .folio dt em{font-style:normal;font:500 9px/1 var(--mono);color:var(--muted);margin-left:4px;white-space:nowrap}
+  .folio dd{margin:0 0 0 auto;font:600 12px/1 var(--mono);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .folio dd.neg{color:var(--ink2)}
+  .folio-total{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:11px;
+    padding-top:11px;border-top:1.5px solid var(--ink);
+  }
+  .folio-total>span{font-size:11.5px;font-weight:700}
+  .folio-total b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .folio-total b .amt{font:700 21px/1 var(--mono);letter-spacing:-.035em}
+  .folio-total b .unit{font:600 11px/1 var(--font);margin-left:2px;color:var(--ink2);letter-spacing:0}
+  .folio-cmp{
+    display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;
+    font-size:10.5px;color:var(--muted);
+  }
+  .folio-cmp b{font:700 11.5px/1 var(--mono);letter-spacing:-.02em;white-space:nowrap;color:var(--emerald)}
+  .sim-note{margin-top:9px;font-size:10px;line-height:1.5;color:var(--muted)}
+
+  .mini-toggle{
+    font:600 9.5px/1 var(--mono);letter-spacing:.06em;color:var(--muted);
+    border:1px solid var(--line);border-radius:99px;padding:5px 8px 4px;flex:0 0 auto;
+  }
+  .mini-toggle:active{background:var(--surface2)}
+
+  /* ── request link ─────────────────────────────────────── */
+  .req{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 14px;border-radius:13px;border:1px dashed var(--line);
+    background:var(--surface);color:var(--ink2);font-size:11.5px;font-weight:600;
+    text-decoration:none;text-align:center;line-height:1.4;
+  }
+  .req:active{background:var(--surface2)}
+  .req .arw{color:var(--emerald);font-weight:700}
+
+  /* ── ops ──────────────────────────────────────────────── */
+  .actions li{
+    display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px dashed var(--line2);
+    min-width:0;
+  }
+  .actions li:last-child{border-bottom:0;padding-bottom:2px}
+  .tm{font:600 9.5px/1 var(--mono);color:var(--muted);width:38px;flex:0 0 38px;letter-spacing:.01em}
+  .act-body{min-width:0;flex:1 1 auto}
+  .act-body b{display:block;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .act-body span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+  .act-room{font:600 8.5px/1 var(--mono);padding:3px 4px 2px;border-radius:4px;background:var(--surface2);border:1px solid var(--line2);color:var(--ink2);flex:0 0 auto}
+  .tick{
+    width:21px;height:21px;border-radius:50%;border:1.5px solid var(--line);
+    flex:0 0 auto;display:grid;place-items:center;color:transparent;font-size:11px;font-weight:700;
+    transition:background .14s,border-color .14s,color .14s;
+  }
+  .actions li.on .tick{background:var(--emerald);border-color:var(--emerald);color:#fff}
+  .actions li.on .act-body b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+  .actions li.on .tm{opacity:.6}
+
+  .turn{border:1px solid var(--line2);border-radius:12px;padding:11px;background:var(--surface2);margin-bottom:9px}
+  .turn:last-child{margin-bottom:0}
+  .turn-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-width:0}
+  .turn-head>div{min-width:0}
+  .turn-head b{font:700 12.5px/1 var(--mono);letter-spacing:-.02em}
+  .turn-head span{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+  .turn-prog{font:600 10px/1 var(--mono);color:var(--muted);white-space:nowrap;padding-top:2px}
+  .turn.done .turn-prog{color:var(--emerald)}
+  .turn-bar{height:3px;border-radius:99px;background:var(--line2);margin:9px 0 8px;overflow:hidden}
+  .turn-bar i{display:block;height:100%;width:0;background:var(--emerald);border-radius:99px;transition:width .2s ease}
+  .chks{display:flex;flex-direction:column;gap:1px}
+  .chk{
+    display:flex;align-items:center;gap:9px;padding:8px 2px;text-align:left;min-width:0;
+    border-bottom:1px solid var(--line2);
+  }
+  .chk:last-child{border-bottom:0}
+  .chk .box{
+    width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line);
+    flex:0 0 auto;display:grid;place-items:center;color:transparent;font-size:10px;font-weight:800;
+    transition:background .14s,border-color .14s,color .14s,transform .12s;
+  }
+  .chk.on .box{background:var(--emerald);border-color:var(--emerald);color:#fff;transform:scale(1.02)}
+  .chk .box::after{content:"✓"}
+  .chk .ct{font-size:11.5px;line-height:1.35;color:var(--ink2);flex:1 1 auto;min-width:0}
+  .chk.on .ct{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+  .chk .ph{font:500 8.5px/1 var(--mono);color:var(--muted);flex:0 0 auto;letter-spacing:.02em}
+  .chk.on .ph{opacity:.5}
+  .seal{
+    display:none;align-items:center;gap:5px;margin-top:9px;
+    font:700 9px/1 var(--mono);letter-spacing:.12em;color:var(--emerald);
+    border:1px solid var(--emerald);border-radius:5px;padding:5px 7px 4px;width:max-content;
+    text-transform:uppercase;
+  }
+  .turn.done .seal{display:inline-flex;animation:stamp .3s ease both}
+  @keyframes stamp{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
+
+  .log{display:flex;flex-direction:column}
+  .log li{
+    display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line2);
+    min-width:0;font-size:11.5px;
+  }
+  .log li:last-child{border-bottom:0}
+  .log .d{font:500 9px/1 var(--mono);color:var(--muted);width:30px;flex:0 0 30px}
+  .log .r{font:600 8.5px/1 var(--mono);color:var(--ink2);background:var(--surface2);border:1px solid var(--line2);border-radius:4px;padding:3px 4px 2px;flex:0 0 auto}
+  .log .t{flex:1 1 auto;min-width:0;font-size:11.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .log .c{font:600 11px/1 var(--mono);white-space:nowrap;letter-spacing:-.02em}
+  .log-foot{
+    display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;
+    padding-top:9px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);
+  }
+  .log-foot b{font:700 13px/1 var(--mono);color:var(--ink);letter-spacing:-.02em}
+
+  .gauge{margin-bottom:11px}
+  .gauge:last-child{margin-bottom:0}
+  .gauge-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;color:var(--ink2)}
+  .gauge-head b{font:600 11px/1 var(--mono);letter-spacing:-.02em}
+  .gauge-head b.low{color:var(--amber)}
+  .gauge-bar{height:5px;border-radius:99px;background:var(--line2);margin-top:6px;overflow:hidden}
+  .gauge-bar i{display:block;height:100%;border-radius:99px;background:var(--emerald)}
+  .gauge-bar i.mid{background:var(--amber)}
+  .gauge-bar i.low{background:#C0563A}
+  .gauge-note{font-size:9.5px;color:var(--muted);margin-top:4px;font-family:var(--mono);letter-spacing:.01em}
+
+  /* ── guide ────────────────────────────────────────────── */
+  .langbar{
+    display:flex;gap:3px;padding:3px;border-radius:11px;background:var(--surface);
+    border:1px solid var(--line);min-width:0;
+  }
+  .langbar button{
+    flex:1 1 0;min-width:0;padding:8px 2px;border-radius:8px;
+    font:600 11px/1 var(--mono);letter-spacing:.08em;color:var(--muted);
+  }
+  .langbar button.is-on{background:var(--emerald);color:#fff}
+  .roomchips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+  .roomchips button{
+    font:600 10.5px/1 var(--mono);letter-spacing:-.01em;padding:7px 9px 6px;border-radius:9px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink2);min-width:46px;text-align:center;
+  }
+  .roomchips button small{display:block;font-size:7px;letter-spacing:.05em;opacity:.65;margin-top:3px;font-weight:500}
+  .roomchips button.is-on{background:var(--navy);border-color:var(--navy);color:var(--onnavy)}
+  :root[data-theme="dark"] .roomchips button.is-on{background:#1B2E44;border-color:#1B2E44}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .roomchips button.is-on{background:#1B2E44;border-color:#1B2E44}
+  }
+
+  .guide-hero{
+    position:relative;border-radius:15px;padding:15px 15px 14px;overflow:hidden;
+    background:linear-gradient(155deg,#13263B,#0B1826);color:#F2EFE8;
+    border:1px solid rgba(63,211,165,.22);min-width:0;
+  }
+  .guide-hero::after{
+    content:"";position:absolute;inset:auto -30px -60px auto;width:150px;height:150px;border-radius:50%;
+    background:radial-gradient(circle,rgba(63,211,165,.22),transparent 70%);
+  }
+  .gh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-width:0}
+  .gh-num{font:700 30px/1 var(--mono);letter-spacing:-.05em;color:#fff}
+  .gh-name{font-size:13px;font-weight:700;margin-top:7px;letter-spacing:-.01em;color:#fff}
+  .gh-sub{font:500 10px/1.5 var(--mono);color:rgba(242,239,232,.66);margin-top:4px;letter-spacing:.02em}
+  .gh-co{
+    font:600 8.5px/1 var(--mono);letter-spacing:.13em;border:1px solid rgba(242,239,232,.26);
+    border-radius:99px;padding:5px 7px 4px;color:rgba(242,239,232,.78);white-space:nowrap;
+  }
+  .gh-facts{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+  .gh-facts span{
+    font:500 9.5px/1 var(--mono);letter-spacing:.01em;color:rgba(242,239,232,.82);
+    border:1px solid rgba(242,239,232,.2);border-radius:6px;padding:4px 6px 3px;
+  }
+  .gh-addr{
+    margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12);
+    font:500 9.5px/1.5 var(--mono);letter-spacing:.01em;color:rgba(242,239,232,.52);
+  }
+
+  .g-card{margin-top:0}
+  .g-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .g-no{font:600 9px/1 var(--mono);letter-spacing:.08em;color:var(--emerald);flex:0 0 auto}
+  .g-head h4{font-size:13px;font-weight:700;letter-spacing:-.01em}
+
+  .lockbox{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    border:1px dashed var(--line);border-radius:9px;padding:10px 11px;background:var(--surface2);
+    margin-bottom:10px;
+  }
+  .lockbox .dots{font:700 17px/1 var(--mono);letter-spacing:.32em;color:var(--ink2);padding-left:2px}
+  .lockbox small{font:500 9px/1.3 var(--mono);color:var(--muted);text-align:right;letter-spacing:.01em}
+  .steps{counter-reset:s;display:flex;flex-direction:column;gap:9px}
+  .steps li{display:flex;gap:9px;font-size:12px;line-height:1.45;color:var(--ink2)}
+  .steps li::before{
+    counter-increment:s;content:counter(s);
+    width:17px;height:17px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    background:var(--emerald-bg);color:var(--emerald);font:700 9px/1 var(--mono);margin-top:1px;
+  }
+  .tips{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px}
+  .tips li{font-size:10.5px;color:var(--muted);line-height:1.45;display:flex;gap:6px}
+  .tips li::before{content:"·";color:var(--emerald);font-weight:700}
+
+  .wifi{display:flex;flex-direction:column;gap:1px}
+  .wr{
+    display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px dashed var(--line2);min-width:0;
+  }
+  .wr:last-child{border-bottom:0;padding-bottom:0}
+  .wr>span{font:500 9px/1 var(--mono);letter-spacing:.1em;color:var(--muted);flex:0 0 auto;width:52px;text-transform:uppercase}
+  .wr b{font:600 12.5px/1 var(--mono);letter-spacing:-.01em;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:text}
+  .copy{
+    font:600 9.5px/1 var(--mono);letter-spacing:.06em;padding:6px 9px 5px;border-radius:7px;
+    border:1px solid var(--line);color:var(--ink2);flex:0 0 auto;transition:background .14s,color .14s,border-color .14s;
+  }
+  .copy.ok{background:var(--emerald);border-color:var(--emerald);color:#fff}
+  .wifi-note{margin-top:9px;font-size:10px;color:var(--muted);line-height:1.45}
+
+  .appl{display:flex;flex-direction:column;gap:11px}
+  .appl>div{min-width:0}
+  .appl dt{font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:6px;letter-spacing:-.01em}
+  .appl dt::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--emerald);flex:0 0 auto}
+  .appl dd{margin:4px 0 0 9px;font-size:11.5px;line-height:1.5;color:var(--ink2)}
+
+  .trash{display:flex;flex-direction:column;gap:8px}
+  .trash li{display:flex;gap:8px;font-size:11.5px;line-height:1.45;color:var(--ink2);min-width:0}
+  .trash b{
+    font:600 8.5px/1 var(--mono);letter-spacing:.05em;color:var(--muted);flex:0 0 46px;
+    padding-top:3px;text-transform:uppercase;
+  }
+
+  .help-body{font-size:11.5px;line-height:1.5;color:var(--ink2)}
+  .help-line{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;
+    padding:11px;border-radius:10px;background:var(--surface2);border:1px solid var(--line2);min-width:0;
+  }
+  .help-line b{font:700 14px/1 var(--mono);letter-spacing:-.02em}
+  .help-line span{font:500 8.5px/1 var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .help-note{margin-top:8px;font-size:9.5px;color:var(--muted)}
+
+  /* ── footer / toast ───────────────────────────────────── */
+  footer{padding:4px 16px calc(26px + var(--safe));max-width:1160px;margin:0 auto}
+  footer .fmark{font:600 9px/1 var(--mono);letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  footer p{margin-top:6px;font-size:10px;line-height:1.55;color:var(--muted)}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + var(--safe));transform:translate(-50%,12px);
+    background:var(--navy);color:var(--onnavy);font-size:11.5px;font-weight:600;
+    padding:10px 15px;border-radius:99px;opacity:0;pointer-events:none;
+    transition:opacity .18s, transform .18s;z-index:90;
+    border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 24px -10px rgba(0,0,0,.6);
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ── wide ─────────────────────────────────────────────── */
+  @media (min-width:720px){
+    .top{padding:20px 26px 17px}
+    .top h1{font-size:23px}
+    .tabbar{padding:9px 20px}
+    .tab{font-size:12.5px;padding:10px 6px}
+    main{padding:20px 22px calc(40px + var(--safe));gap:16px}
+    .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+    .kpi--net{grid-column:auto}
+    .kpi .k-val{font-size:21px}
+    .kpi--net .k-val{font-size:22px}
+    .rooms{grid-template-columns:1fr 1fr;gap:11px}
+    .grid2{grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+    .grid2.wide-a{grid-template-columns:1.15fr .85fr}
+    .rest{grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+    .guide-grid{grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+    .guide-grid .g-card.span2{grid-column:1 / -1}
+    footer{padding:6px 24px calc(30px + var(--safe))}
+  }
+  @media (min-width:1000px){
+    .rooms{grid-template-columns:1fr 1fr 1fr}
+    .kpi .k-val{font-size:23px}
+    .kpi--net .k-val{font-size:26px}
+  }
+  @media (max-width:359px){
+    .kpi .k-val{font-size:18px}
+    .kpi--net .k-val{font-size:24px}
+    .tab{font-size:10.5px;gap:3px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg class="mark" width="34" height="34" viewBox="0 0 44 44" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.3" opacity=".78">
+          <rect x="4.5" y="4.5" width="10" height="10" rx="1"/>
+          <rect x="17" y="4.5" width="10" height="10" rx="1"/>
+          <rect x="29.5" y="4.5" width="10" height="10" rx="1"/>
+          <rect x="4.5" y="17" width="10" height="10" rx="1"/>
+          <rect x="17" y="17" width="10" height="10" rx="1"/>
+          <rect x="29.5" y="17" width="10" height="10" rx="1"/>
+        </g>
+        <rect x="17" y="29.5" width="10" height="10" rx="1" fill="#3FD3A5"/>
+      </svg>
+      <div class="brand-txt">
+        <div class="eyebrow">KYL STAY · ASSET OPERATIONS</div>
+        <h1>7호실 통합 운영</h1>
+      </div>
+    </div>
+    <div class="top-tools">
+      <span class="proto">PROTOTYPE</span>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="라이트·다크 모드 전환">◐</button>
+    </div>
+  </div>
+  <div class="top-meta">
+    <span><i class="live"></i>2026.12 정산월</span>
+    <span>경원오피스텔 6실 · 대치 1실</span>
+    <span>정산일 12.31</span>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="화면 전환">
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab is-on" data-tab="settle" role="tab" aria-selected="true" aria-controls="tab-settle"><span class="ti">📊</span><span>정산·현황</span></button>
+    <button type="button" class="tab" data-tab="ops" role="tab" aria-selected="false" aria-controls="tab-ops"><span class="ti">🧹</span><span>운영·청소</span></button>
+    <button type="button" class="tab" data-tab="guide" role="tab" aria-selected="false" aria-controls="tab-guide"><span class="ti">🌏</span><span>게스트 가이드</span></button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ══════════ TAB 1 · 임대인 정산 · 현황 ══════════ -->
+  <section class="pane" id="tab-settle" role="tabpanel">
+    <div class="sec-head">
+      <div>
+        <h2>임대인 정산 · 현황</h2>
+        <p class="lede">7 ROOMS · 2026.12 · 12.06 기준</p>
+      </div>
+      <span class="sec-sub">Owner view</span>
+    </div>
+
+    <p class="fine">임대료·면적·주차·관리비·보증금은 33m2 게시 정보(12.06 조회) 기준입니다. 가동률·예약 상태·게스트는 시뮬레이션이며, 금액은 1,400원/$로 환산했습니다.</p>
+
+    <div class="kpis">
+      <article class="kpi">
+        <div class="k-label">가동률</div>
+        <div class="k-val"><span id="k-occ">89</span><span class="unit">%</span></div>
+        <div class="k-sub" id="k-occ-sub">194 / 217박 · 시뮬레이션</div>
+      </article>
+      <article class="kpi">
+        <div class="k-label">예상 총매출</div>
+        <div class="k-val"><span id="k-rev">12,079,200</span><span class="unit">원</span></div>
+        <div class="k-sub" id="k-rev-sub">주 $2,156 × 4.43주</div>
+      </article>
+      <article class="kpi">
+        <div class="k-label">직공급 전환 시 절감</div>
+        <div class="k-val"><span id="k-save">362,376</span><span class="unit">원</span></div>
+        <div class="k-sub" id="k-save-sub">비중 30% 가정 · 수수료 10%</div>
+      </article>
+      <article class="kpi kpi--net">
+        <i class="net-rule"></i>
+        <div class="k-label">임대인 예상 실정산액</div>
+        <div class="k-val"><span id="k-net">8,945,776</span><span class="unit">원</span></div>
+        <div class="k-sub" id="k-net-sub">매출의 74.1% · KYL 보수 2,161,880원</div>
+      </article>
+    </div>
+
+    <article class="card">
+      <div class="card-head">객실별 주간 임대료 <span class="tag">33m2 게시가</span></div>
+      <div class="bars" id="rateBars"></div>
+      <div class="log-foot"><span>7실 주간 합계 · 관리비 $76 별도</span><b>$2,156</b></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">건물 배치 <span class="cnt">경원 6 · 대치 1</span></div>
+      <div class="stack">
+        <div class="bldg-h">경원오피스텔 <span>도산대로 446</span></div>
+        <div class="frow">
+          <span class="fl">17F</span>
+          <div class="cells">
+            <button type="button" class="cell st-in" data-goto="115251"><span class="c-name">시티뷰 풀옵션</span><span class="c-usd">$310</span></button>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="fl">16F</span>
+          <div class="cells">
+            <button type="button" class="cell st-in" data-goto="130510"><span class="c-name">주차 풀옵션</span><span class="c-usd">$280</span></button>
+            <button type="button" class="cell st-out" data-goto="65276"><span class="c-name">시티뷰 26㎡</span><span class="c-usd">$280</span></button>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="fl">7F</span>
+          <div class="cells">
+            <button type="button" class="cell st-in" data-goto="129864"><span class="c-name">시티뷰 룸</span><span class="c-usd">$310</span></button>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="fl">6F</span>
+          <div class="cells">
+            <button type="button" class="cell st-kyl" data-goto="112700"><span class="c-name">시티뷰 풀옵션</span><span class="c-usd">$280</span></button>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="fl">4F</span>
+          <div class="cells">
+            <button type="button" class="cell st-vacant" data-goto="118027"><span class="c-name">아늑한 방</span><span class="c-usd">$280</span></button>
+          </div>
+        </div>
+        <div class="bldg-h">대치동 · 비제이하이힐 <span>역삼로 88길 9-10</span></div>
+        <div class="frow">
+          <span class="fl">B1</span>
+          <div class="cells">
+            <button type="button" class="cell st-in" data-goto="115248"><span class="c-name">화이트 투룸</span><span class="c-usd">$416</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="legend-row">
+        <span><i class="lg in"></i>입실중 4주+</span>
+        <span><i class="lg out"></i>오늘 퇴실·청소</span>
+        <span><i class="lg kyl"></i>KYL 바이어 예약</span>
+        <span><i class="lg vacant"></i>공실</span>
+      </div>
+    </article>
+
+    <div class="sec-head mini">
+      <h3>호실별 이번 달 정산</h3>
+      <span class="sec-sub">7 ROOMS</span>
+    </div>
+    <div class="rooms" id="roomList"></div>
+
+    <div class="grid2 wide-a">
+      <article class="card">
+        <div class="card-head">임대인 정산 투명성 원칙</div>
+        <ul class="pr-list">
+          <li><b>01</b><div><strong>매출은 숨기지 않습니다</strong><p>33m2 정산 내역·예약 캘린더와 그대로 대조할 수 있습니다.</p></div></li>
+          <li><b>02</b><div><strong>실비는 영수증·사진과 함께</strong><p>수리·비품은 금액과 인증샷이 이 화면에 기록됩니다.</p></div></li>
+          <li><b>03</b><div><strong>KYL 직공급은 수수료 0원</strong><p>플랫폼을 거치지 않은 예약은 수수료 없이 전액 매출로 잡힙니다.</p></div></li>
+          <li><b>04</b><div><strong>정산서는 매월 1일 자동 발행</strong><p>매출 − 수수료 − 실비 − 관리비·성과급 = 실정산, 계산 과정을 그대로 공개합니다.</p></div></li>
+        </ul>
+      </article>
+
+      <article class="card sim">
+        <div class="card-head">보수 시뮬레이션 <button type="button" class="mini-toggle" id="simToggle" aria-expanded="true">접기</button></div>
+        <div id="simBody">
+          <div class="sim-row">
+            <div class="sim-head"><span>객실당 기본관리비</span><b id="baseOut">50,000<em>원</em></b></div>
+            <input type="range" id="baseRange" min="30000" max="150000" step="10000" value="50000" aria-label="객실당 기본관리비">
+            <div class="sim-scale"><span>3만</span><span>9만</span><span>15만</span></div>
+          </div>
+          <div class="sim-row">
+            <div class="sim-head"><span>매출 성과급 요율</span><b id="bonusOut">15<em>%</em></b></div>
+            <input type="range" id="bonusRange" min="5" max="30" step="1" value="15" aria-label="매출 성과급 요율">
+            <div class="sim-scale"><span>5%</span><span>17%</span><span>30%</span></div>
+          </div>
+          <div class="sim-row">
+            <div class="sim-head"><span>KYL 직공급 비중</span><b id="directOut">30<em>%</em></b></div>
+            <input type="range" id="directRange" min="0" max="60" step="5" value="30" aria-label="KYL 직공급 비중">
+            <div class="sim-scale"><span>0%</span><span>30%</span><span>60%</span></div>
+          </div>
+
+          <div class="folio">
+            <div class="folio-head"><span>2026.12 정산서</span><span>12.01 — 12.31</span></div>
+            <dl>
+              <div><dt>객실 매출</dt><dd id="f-rev">12,079,200</dd></div>
+              <div><dt>플랫폼 수수료 <em>직공급 30% 제외</em></dt><dd class="neg" id="f-fee">-845,544</dd></div>
+              <div><dt>수리·비품 <em>객실</em></dt><dd class="neg" id="f-cost">-80,000</dd></div>
+              <div><dt>공용 소모품 <em>비품</em></dt><dd class="neg" id="f-common">-46,000</dd></div>
+              <div><dt>기본관리비 <em id="f-base-l">7실 × 50,000</em></dt><dd class="neg" id="f-base">-350,000</dd></div>
+              <div><dt>성과급 <em id="f-bonus-l">매출의 15%</em></dt><dd class="neg" id="f-bonus">-1,811,880</dd></div>
+            </dl>
+            <div class="folio-total"><span>임대인 실정산</span><b><span class="amt" id="f-net">8,945,776</span><span class="unit">원</span></b></div>
+            <div class="folio-cmp"><span>임대인 수취 비율</span><b id="f-ratio">74.1%</b></div>
+          </div>
+          <p class="sim-note">관리비($76/주)는 세입자 부담으로 공과금과 상계했고, 청소비($61/회)는 청소 실비를 충당해 정산에서 제외했습니다. 슬라이더를 움직이면 7개 호실 정산액이 실시간으로 다시 계산됩니다.</p>
+        </div>
+      </article>
+    </div>
+
+    <a class="req" href="prompt:이 통합 운영 앱에 실제 호실 정보와 계약 조건을 입력해 주세요"><span>실제 호실 정보·계약 조건 입력 요청</span><span class="arw">↗</span></a>
+  </section>
+
+  <!-- ══════════ TAB 2 · 운영 · 청소 · 수리 ══════════ -->
+  <section class="pane" id="tab-ops" role="tabpanel" hidden>
+    <div class="sec-head">
+      <div>
+        <h2>운영 · 청소 · 수리</h2>
+        <p class="lede">12.06 (토) · 매니저 보드</p>
+      </div>
+      <span class="sec-sub">Daily ops</span>
+    </div>
+
+    <div class="grid2">
+      <article class="card">
+        <div class="card-head">오늘의 액션 보드 <span class="cnt" id="opsCount">0/6</span></div>
+        <ul class="actions" id="actionList"></ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head">턴오버 검수 · 인증샷 5장 <span class="cnt">2실</span></div>
+        <div id="turnovers"></div>
+      </article>
+    </div>
+
+    <div class="rest">
+      <article class="card">
+        <div class="card-head">소액 수리 · 비품 로그 <span class="cnt">12월</span></div>
+        <ul class="log">
+          <li><span class="d">12.06</span><span class="r">130510</span><span class="t">도어락 배터리 교체</span><span class="c">15,000</span></li>
+          <li><span class="d">12.05</span><span class="r">115251</span><span class="t">샤워기 헤드 교체</span><span class="c">18,000</span></li>
+          <li><span class="d">12.03</span><span class="r">65276</span><span class="t">욕실 실리콘 보수</span><span class="c">35,000</span></li>
+          <li><span class="d">12.02</span><span class="r">129864</span><span class="t">LED 등 교체</span><span class="c">12,000</span></li>
+          <li><span class="d">12.01</span><span class="r">공용</span><span class="t">세제·수건 보충</span><span class="c">46,000</span></li>
+        </ul>
+        <div class="log-foot"><span>이번 달 합계 · 영수증 5건 첨부</span><b>126,000원</b></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">비품 재고 <span class="cnt">2건 발주</span></div>
+        <div class="gauge">
+          <div class="gauge-head"><span>수건 (여분)</span><b>68%</b></div>
+          <div class="gauge-bar"><i style="width:68%"></i></div>
+        </div>
+        <div class="gauge">
+          <div class="gauge-head"><span>휴지</span><b class="low">42%</b></div>
+          <div class="gauge-bar"><i class="mid" style="width:42%"></i></div>
+          <div class="gauge-note">다음 발주 주기 12.09</div>
+        </div>
+        <div class="gauge">
+          <div class="gauge-head"><span>세제·세정제</span><b class="low">25%</b></div>
+          <div class="gauge-bar"><i class="low" style="width:25%"></i></div>
+          <div class="gauge-note">발주 필요 · 65276 턴오버 전</div>
+        </div>
+        <div class="gauge">
+          <div class="gauge-head"><span>어메니티</span><b>81%</b></div>
+          <div class="gauge-bar"><i style="width:81%"></i></div>
+        </div>
+        <div class="gauge">
+          <div class="gauge-head"><span>침구 세트</span><b>90%</b></div>
+          <div class="gauge-bar"><i style="width:90%"></i></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════ TAB 3 · 게스트 셀프 가이드 ══════════ -->
+  <section class="pane" id="tab-guide" role="tabpanel" hidden>
+    <div class="sec-head">
+      <div>
+        <h2>게스트 셀프 가이드</h2>
+        <p class="lede">객실 QR로 열리는 4개 언어 안내</p>
+      </div>
+      <span class="sec-sub">Guest view</span>
+    </div>
+
+    <div class="langbar" id="langbar" role="group" aria-label="언어 선택">
+      <button type="button" data-lang="ko" class="is-on" aria-pressed="true">KO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="jp" aria-pressed="false">JP</button>
+      <button type="button" data-lang="zh" aria-pressed="false">ZH</button>
+    </div>
+
+    <div class="roomchips" id="roomChips" role="group" aria-label="호실 선택"></div>
+
+    <div class="guide-hero">
+      <div class="gh-top">
+        <div>
+          <div class="gh-num" id="gRoomNum">115251</div>
+          <div class="gh-name" id="gRoomName">청담 17F 시티뷰 풀옵션</div>
+          <div class="gh-sub" id="gRoomSub">경원오피스텔 17F · 원룸+거실 · 23㎡</div>
+        </div>
+        <span class="gh-co" id="gCheckout">CHECK-OUT 11:00</span>
+      </div>
+      <div class="gh-facts" id="gFacts"></div>
+      <div class="gh-addr" id="gAddr">서울 강남구 도산대로 446</div>
+    </div>
+
+    <div class="guide-grid" id="guideBody"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="fmark">KYL STAY · 7 ROOMS · Prototype</div>
+  <p>본 화면의 수치는 33m2 게시 정보와 시뮬레이션으로 구성했습니다. 실제 호실·계약 정보를 입력하면 정산·가동률·가이드가 자동으로 갱신됩니다.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── helpers ─────────────────────────────────────────── */
+  var $ = function(s, el){ return (el || document).querySelector(s); };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  function won(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){
+    try { if (v === null || v === "") localStorage.removeItem(k); else localStorage.setItem(k, v); }
+    catch(e){}
+  }
+  function ssGet(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
+  function ssSet(k, v){ try { sessionStorage.setItem(k, v); } catch(e){} }
+
+  var CAP = 31;              // 이번 달 일수
+  var FX = 1400;             // 원/달러 (가정)
+  var PLATFORM_RATE = 0.10;  // 33m2 수수료 가정
+  var COMMON_COST = 46000;
+  var WEEKLY_TOTAL_USD = 2156;
+
+  /* ── data · 33m2 실매물 7실 (2026-12-06 조회) ─────────── */
+  var ROOMS = [
+    { id:"115248", name:"코엑스 5분 화이트 투룸", short:"화이트 투룸", ssid:"KYL-115248", pw:"kyl115248",
+      bldg:"대치동", bldgFull:"비제이하이힐", floor:"반지하", addr:"서울 강남구 역삼로 88길 9-10",
+      type:"투룸", area:"30㎡", layout:"침실 2 · 거실", beds:"침대 3", elevator:false,
+      parking:"free", amenity:false, heater:false,
+      usd:416, utilUsd:76, depositUsd:250, cleanUsd:61,
+      status:"in", label:"입실중 4주+", cc:"UZ", country:"우즈베키스탄", purpose:"의료연수",
+      period:"11.09 — 01.10", days:63, nights:31, repair:0, note:"4주 연장 · 01.10까지" },
+
+    { id:"130510", name:"청담 16F 주차 풀옵션", short:"주차 풀옵션", ssid:"KYL-130510", pw:"kyl130510",
+      bldg:"경원오피스텔", bldgFull:"경원오피스텔", floor:"16F", addr:"서울 강남구 도산대로 446",
+      type:"원룸", area:"23㎡", layout:"원룸 · 욕실 1", beds:"침대 1", elevator:true,
+      parking:"free", amenity:false, heater:false,
+      usd:280, utilUsd:76, depositUsd:250, cleanUsd:61,
+      status:"in", label:"입실중 4주+", cc:"CN", country:"중국", purpose:"해외바이어 · K-뷰티",
+      period:"11.18 — 01.13", days:56, nights:31, repair:15000, note:"" },
+
+    { id:"129864", name:"청담 7F 시티뷰 룸", short:"시티뷰 룸", ssid:"KYL-129864", pw:"kyl129864",
+      bldg:"경원오피스텔", bldgFull:"경원오피스텔", floor:"7F", addr:"서울 강남구 도산대로 446",
+      type:"원룸", area:"23㎡", layout:"원룸 · 욕실 1", beds:"침대 1", elevator:true,
+      parking:"register", amenity:false, heater:false,
+      usd:310, utilUsd:76, depositUsd:250, cleanUsd:61,
+      status:"in", label:"입실중 4주+", cc:"JP", country:"일본", purpose:"비즈니스 체류",
+      period:"11.24 — 01.19", days:56, nights:31, repair:12000, note:"" },
+
+    { id:"115251", name:"청담 17F 시티뷰 풀옵션", short:"시티뷰 풀옵션", ssid:"KYL-115251", pw:"kyl115251",
+      bldg:"경원오피스텔", bldgFull:"경원오피스텔", floor:"17F", addr:"서울 강남구 도산대로 446",
+      type:"원룸+거실", area:"23㎡", layout:"원룸 · 거실 · 욕실 1", beds:"침대 1", elevator:true,
+      parking:"free", amenity:false, heater:false,
+      usd:310, utilUsd:76, depositUsd:250, cleanUsd:61,
+      status:"in", label:"입실중 4주+", cc:"RU", country:"러시아", purpose:"해외바이어 · CIS",
+      period:"11.12 — 01.07", days:56, nights:31, repair:18000, note:"" },
+
+    { id:"65276", name:"청담 16F 시티뷰 26㎡", short:"시티뷰 26㎡", ssid:"KYL-65276", pw:"kyl65276",
+      bldg:"경원오피스텔", bldgFull:"경원오피스텔", floor:"16F", addr:"서울 강남구 도산대로 446",
+      type:"원룸+거실", area:"26㎡", layout:"원룸 · 거실 · 욕실 1", beds:"침대 1", elevator:true,
+      parking:"one", amenity:false, heater:false,
+      usd:280, utilUsd:76, depositUsd:250, cleanUsd:61,
+      status:"out", label:"오늘 퇴실 · 청소대기", cc:"US", country:"미국", purpose:"주재원 단기체류",
+      period:"11.08 — 12.06", days:28, nights:31, repair:35000, note:"15:00 재입실 · 4주" },
+
+    { id:"112700", name:"청담 6F 시티뷰 풀옵션", short:"시티뷰 풀옵션", ssid:"KYL-112700", pw:"kyl112700",
+      bldg:"경원오피스텔", bldgFull:"경원오피스텔", floor:"6F", addr:"서울 강남구 도산대로 446",
+      type:"원룸+거실", area:"23㎡", layout:"원룸 · 거실 · 욕실 1", beds:"침대 1", elevator:true,
+      parking:"free", amenity:false, heater:false,
+      usd:280, utilUsd:76, depositUsd:250, cleanUsd:61,
+      status:"kyl", label:"KYL 바이어 예약", cc:"TW", country:"대만", purpose:"해외바이어 · 뷰티",
+      period:"12.06 — 01.02", days:28, nights:26, repair:0, note:"오늘 15:00 입실 · 공항 픽업" },
+
+    { id:"118027", name:"청담 4F 아늑한 방", short:"아늑한 방", ssid:"KYL-118027", pw:"kyl118027",
+      bldg:"경원오피스텔", bldgFull:"경원오피스텔", floor:"4F", addr:"서울 강남구 도산대로 446",
+      type:"원룸", area:"23㎡", layout:"원룸 · 욕실 1", beds:"침대 1(퀸)", elevator:true,
+      parking:"free", amenity:true, heater:true,
+      usd:280, utilUsd:76, depositUsd:250, cleanUsd:61,
+      status:"vacant", label:"공실", cc:"—", country:"공실", purpose:"12.19 입실 확정",
+      period:"12.19 — 01.15", days:28, nights:13, repair:0, note:"12.19 KYL 바이어 입실 · 세팅 대기" }
+  ];
+
+  var TABS = ["settle", "ops", "guide"];
+  var LANGS = ["ko", "en", "jp", "zh"];
+  var _lang = ssGet("ui.lang"), _room = ssGet("ui.room"), _tab = ssGet("ui.tab");
+
+  var state = {
+    base: 50000,
+    bonusPct: 15,
+    directPct: 30,
+    lang: LANGS.indexOf(_lang) >= 0 ? _lang : "ko",
+    room: ROOMS.some(function(r){ return r.id === _room; }) ? _room : "115251",
+    tab: TABS.indexOf(_tab) >= 0 ? _tab : "settle"
+  };
+
+  function revOf(r){ return r.usd * FX * r.nights / 7; }
+  function feeOf(r){
+    return revOf(r) * (1 - state.directPct / 100) * PLATFORM_RATE;
+  }
+  function netOf(r, base, bonus){
+    return revOf(r) - feeOf(r) - r.repair - base - revOf(r) * bonus;
+  }
+
+  function totals(){
+    var nights = 0, rev = 0, repair = 0;
+    ROOMS.forEach(function(r){
+      nights += r.nights;
+      rev += revOf(r);
+      repair += r.repair;
+    });
+    return {
+      nights: nights,
+      occ: nights / (ROOMS.length * CAP),
+      rev: rev,
+      repair: repair,
+      cost: repair + COMMON_COST
+    };
+  }
+
+  /* ── KPI + folio + room nets ─────────────────────────── */
+  function update(){
+    var T = totals();
+    var base = state.base;
+    var bonus = state.bonusPct / 100;
+    var direct = state.directPct / 100;
+    var fee = T.rev * (1 - direct) * PLATFORM_RATE;
+    var savings = T.rev * direct * PLATFORM_RATE;
+    var baseTotal = base * ROOMS.length;
+    var bonusTotal = T.rev * bonus;
+    var net = T.rev - fee - T.cost - baseTotal - bonusTotal;
+    var kylFee = baseTotal + bonusTotal;
+
+    $("#k-occ").textContent = Math.round(T.occ * 100);
+    $("#k-occ-sub").textContent = T.nights + " / " + (ROOMS.length * CAP) + "박 · 시뮬레이션";
+    $("#k-rev").textContent = won(T.rev);
+    $("#k-rev-sub").textContent = "주 $" + WEEKLY_TOTAL_USD.toLocaleString("en-US") + " × " + (CAP / 7).toFixed(2) + "주";
+    $("#k-save").textContent = won(savings);
+    $("#k-save-sub").textContent = "비중 " + state.directPct + "% 가정 · 수수료 " + Math.round(PLATFORM_RATE * 100) + "%";
+    $("#k-net").textContent = won(net);
+    $("#k-net-sub").textContent = "매출의 " + (net / T.rev * 100).toFixed(1) + "% · KYL 보수 " + won(kylFee) + "원";
+
+    $("#f-rev").textContent = won(T.rev);
+    $("#f-fee").textContent = "-" + won(fee);
+    $("#f-fee").previousElementSibling.querySelector("em").textContent = "직공급 " + state.directPct + "% 제외";
+    $("#f-cost").textContent = "-" + won(T.repair);
+    $("#f-common").textContent = "-" + won(COMMON_COST);
+    $("#f-base-l").textContent = ROOMS.length + "실 × " + won(base);
+    $("#f-base").textContent = "-" + won(baseTotal);
+    $("#f-bonus-l").textContent = "매출의 " + state.bonusPct + "%";
+    $("#f-bonus").textContent = "-" + won(bonusTotal);
+    $("#f-net").textContent = won(net);
+    $("#f-ratio").textContent = (net / T.rev * 100).toFixed(1) + "%";
+
+    $("#baseOut").innerHTML = won(base) + "<em>원</em>";
+    $("#bonusOut").innerHTML = state.bonusPct + "<em>%</em>";
+    $("#directOut").innerHTML = state.directPct + "<em>%</em>";
+
+    ROOMS.forEach(function(r){
+      var el = document.querySelector('[data-net="' + r.id + '"]');
+      if (el) el.textContent = won(netOf(r, base, bonus));
+    });
+  }
+
+  /* ── rooms ───────────────────────────────────────────── */
+  function roomCard(r){
+    var rev = revOf(r);
+    var guestLine = r.status === "vacant"
+      ? '<span class="cc">—</span><span>공실 · 12.19 입실 확정</span>'
+      : '<span class="cc">' + r.cc + '</span><span>' + r.country + " · " + r.purpose + '</span>';
+
+    var meta = r.period + (r.days ? " · " + r.days + "일" : "") + " · " + r.type + " " + r.area;
+    var meta2 = "주 $" + r.usd + " · 관리비 $" + r.utilUsd + " · 보증금 $" + r.depositUsd;
+
+    return '<article class="room st-' + r.status + '" id="room-' + r.id + '">' +
+      '<div class="room-top">' +
+        '<div class="rn"><b>' + r.id + '</b><span>' + r.bldg + " " + r.floor + '</span></div>' +
+        '<span class="badge b-' + r.status + '"><i></i>' + r.label + '</span>' +
+      '</div>' +
+      '<strong class="room-name">' + r.name + '</strong>' +
+      '<div class="room-guest">' + guestLine + '</div>' +
+      '<div class="room-meta">' + meta + '</div>' +
+      '<div class="room-meta dim">' + meta2 + '</div>' +
+      (r.note ? '<div class="room-note">' + r.note + '</div>' : "") +
+      '<div class="occ"><div class="occ-bar"><i style="width:' + (r.nights / CAP * 100).toFixed(1) + '%"></i></div><span>' +
+        r.nights + "/" + CAP + '박</span></div>' +
+      '<div class="nums">' +
+        '<div><span>매출</span><b>' + won(rev) + '</b></div>' +
+        '<div><span>지출</span><b>' + won(r.repair) + '</b></div>' +
+        '<div class="net"><span>실정산</span><b data-net="' + r.id + '">' + won(netOf(r, state.base, state.bonusPct / 100)) + '</b></div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderRooms(){
+    $("#roomList").innerHTML = ROOMS.map(roomCard).join("");
+  }
+
+  /* ── rate bars ───────────────────────────────────────── */
+  function renderBars(){
+    var sorted = ROOMS.slice().sort(function(a, b){ return b.usd - a.usd; });
+    var max = sorted[0].usd;
+    $("#rateBars").innerHTML = sorted.map(function(r){
+      return '<div class="bar-row">' +
+        '<div class="bar-top"><span class="bl"><b>' + r.id + '</b>' + r.floor + " · " + r.short + '</span>' +
+          '<span class="bv">$' + r.usd + '</span></div>' +
+        '<div class="bar-track"><i style="width:' + (r.usd / max * 100).toFixed(1) + '%"></i></div>' +
+      '</div>';
+    }).join("");
+  }
+
+  /* ── tabs ────────────────────────────────────────────── */
+  function setTab(name, persist, noScroll){
+    $$(".tab").forEach(function(b){
+      var on = b.getAttribute("data-tab") === name;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $$(".pane").forEach(function(p){ p.hidden = (p.id !== "tab-" + name); });
+    state.tab = name;
+    if (persist) ssSet("ui.tab", name);
+    if (persist && !noScroll) window.scrollTo({ top:0, behavior:"auto" });
+  }
+
+  /* ── ops board ───────────────────────────────────────── */
+  var ACTIONS = [
+    { id:"a1", time:"08:30", room:"65276", task:"퇴실 확인 · 키 회수", sub:"미국 주재원 · 28일 체류 종료", who:"매니저" },
+    { id:"a2", time:"09:00", room:"65276", task:"청소 투입 · 인증샷 5장", sub:"청소팀 메인 → 검수 후 입실 승인", who:"청소팀" },
+    { id:"a3", time:"11:00", room:"112700", task:"도어락 임시비번 발급", sub:"대만 KYL 바이어 · 4주 체류", who:"KYL" },
+    { id:"a4", time:"15:00", room:"65276", task:"신규 입실 · 4주", sub:"당일 재입실 · 01.03까지", who:"매니저" },
+    { id:"a5", time:"15:00", room:"112700", task:"KYL 바이어 입실 · 공항 픽업", sub:"인천 → 경원오피스텔 앞 하차", who:"KYL" },
+    { id:"a6", time:"16:00", room:"115251", task:"샤워기 · 온수 압력 점검", sub:"12.05 교체 후 확인", who:"기사" }
+  ];
+
+  var CHECK_ITEMS = [
+    "침구 · 수건 · 베개 전면 교체",
+    "욕실 물때 · 배수구 · 변기",
+    "주방 · 싱크대 · 냉장고",
+    "바닥 · 거울 · 먼지",
+    "어메니티 · 비품 채움"
+  ];
+
+  var TURNOVERS = {
+    "65276": { sub:"퇴실 11:00 → 입실 15:00 · 당일 턴오버" },
+    "112700": { sub:"KYL 바이어 15:00 입실 전 검수" }
+  };
+
+  function renderActions(){
+    $("#actionList").innerHTML = ACTIONS.map(function(a){
+      return '<li data-key="ops:' + a.id + '" aria-pressed="false">' +
+        '<span class="tm">' + a.time + '</span>' +
+        '<span class="act-room">' + a.room + '</span>' +
+        '<div class="act-body"><b>' + a.task + '</b><span>' + a.sub + " · " + a.who + '</span></div>' +
+        '<span class="tick" aria-hidden="true">✓</span>' +
+      '</li>';
+    }).join("");
+    hydrateActions();
+  }
+
+  function hydrateActions(){
+    var done = 0;
+    $$("#actionList li").forEach(function(li){
+      var on = lsGet(li.getAttribute("data-key")) === "1";
+      li.classList.toggle("on", on);
+      li.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) done++;
+    });
+    $("#opsCount").textContent = done + "/" + ACTIONS.length;
+  }
+
+  function renderTurnovers(){
+    var html = Object.keys(TURNOVERS).map(function(room){
+      var meta = TURNOVERS[room];
+      var items = CHECK_ITEMS.map(function(t, i){
+        return '<button type="button" class="chk" data-key="clean:' + room + ':' + (i + 1) + '" data-room="' + room + '" aria-pressed="false">' +
+          '<span class="box" aria-hidden="true"></span>' +
+          '<span class="ct">' + t + '</span>' +
+          '<span class="ph">PHOTO ' + (i + 1) + '</span>' +
+        '</button>';
+      }).join("");
+      return '<div class="turn" data-turn="' + room + '">' +
+        '<div class="turn-head"><div><b>' + room + '</b><span>' + meta.sub + '</span></div>' +
+          '<div class="turn-prog" data-prog="' + room + '">0/5</div></div>' +
+        '<div class="turn-bar"><i data-bar="' + room + '"></i></div>' +
+        '<div class="chks">' + items + '</div>' +
+        '<div class="seal">✓ 검수 완료 · 입실 승인</div>' +
+      '</div>';
+    }).join("");
+    $("#turnovers").innerHTML = html;
+    Object.keys(TURNOVERS).forEach(function(room){ updateTurnover(room); });
+  }
+
+  function updateTurnover(room){
+    var wrap = document.querySelector('[data-turn="' + room + '"]');
+    if (!wrap) return;
+    var items = $$('.chk[data-room="' + room + '"]', wrap);
+    var on = 0;
+    items.forEach(function(b){
+      var isOn = lsGet(b.getAttribute("data-key")) === "1";
+      b.classList.toggle("on", isOn);
+      b.setAttribute("aria-pressed", isOn ? "true" : "false");
+      if (isOn) on++;
+    });
+    var prog = wrap.querySelector('[data-prog="' + room + '"]');
+    var bar = wrap.querySelector('[data-bar="' + room + '"]');
+    if (prog) prog.textContent = on + "/" + items.length;
+    if (bar) bar.style.width = (on / items.length * 100) + "%";
+    wrap.classList.toggle("done", on === items.length);
+  }
+
+  /* ── guest guide ─────────────────────────────────────── */
+  var L = {
+    ko: {
+      copy: "복사", copied: "복사됨", selectHint: "길게 눌러 복사해 주세요",
+      checkout: "CHECK-OUT 11:00",
+      lockTitle: "비대면 체크인",
+      lockSmall: "확정 문자로<br>출입 방법 안내",
+      steps: [
+        "예약 확정 문자로 받은 출입 방법을 확인하세요.",
+        "공동현관 비밀번호를 입력한 뒤 호실 도어락 4자리를 누르세요.",
+        "퇴실은 오전 11시까지이며, 문을 잠그고 나가시면 됩니다."
+      ],
+      tips: [
+        "실내 흡연·반려동물·파티·강한 냄새 요리는 금지입니다. 위반 시 퇴거 및 보증금이 몰수됩니다.",
+        "시설 파손 시 실제 수리비가 청구될 수 있습니다."
+      ],
+      fan: ["냉난방", "벽면 온도조절기로 난방을, 리모컨으로 에어컨을 조절하세요. 외출 시에는 꺼 주세요."],
+      fanHeater: ["냉난방", "개별 히터 방식입니다. 히터 전원을 켜고 원하는 온도로 맞춰 주세요. 외출 시에는 꺼 주세요."],
+      washer: ["세탁기", "실내 세탁기: 문을 닫고 전원 → 코스 선택 → 시작. 세제는 왼쪽 서랍에 넣어 주세요."],
+      parkFree: "무료 주차 · 선착순",
+      parkOne: "무료 주차 1대",
+      parkRegister: "무료 · 관리사무소 차량 등록",
+      elevNone: "엘리베이터 없음",
+      elevYes: "엘리베이터 있음",
+      amenityNo: "생필품 미제공",
+      amenityYes: "어메니티 제공",
+      wifiTitle: "Wi-Fi",
+      ssid: "SSID",
+      pw: "비밀번호",
+      wifiNote: "무료 Wi-Fi가 제공됩니다. 실제 SSID·비밀번호는 입실 당일 문자로 안내되며, 아래는 화면 시연용 예시 값입니다.",
+      facTitle: "시설 · 이용 안내",
+      facRows: ["주차", "엘리베이터", "어메니티"],
+      trashTitle: "쓰레기 분리배출",
+      trash: [
+        ["일반", "투명 봉투에 담아 건물 분리수거함으로"],
+        ["재활용", "파란 봉투 · 라벨 제거 후 헹궈서"],
+        ["음식물", "물기를 빼고 전용 용기에 (봉투째 금지)"],
+        ["위치", "분리수거함 위치는 1층 안내 표지 확인"]
+      ],
+      helpTitle: "24시간 긴급 연락",
+      helpBody: "도어락·누수·난방 문제는 KYL 컨시어지로 연락 주세요. 평균 응답 10분 이내입니다.",
+      helpNum: "02-0000-0000",
+      helpNote: "예시 번호입니다 · 실제 운영 시 컨시어지 번호로 연결됩니다."
+    },
+    en: {
+      copy: "Copy", copied: "Copied", selectHint: "Press and hold to copy",
+      checkout: "CHECK-OUT 11:00",
+      lockTitle: "Contactless check-in",
+      lockSmall: "Access details<br>sent by text",
+      steps: [
+        "Check the access details in your booking confirmation message.",
+        "Enter the building code, then your 4-digit door code.",
+        "Check-out is by 11 AM — just lock the door when you leave."
+      ],
+      tips: [
+        "No smoking, pets, parties or strong-smelling cooking. Violations may lead to eviction and loss of the deposit.",
+        "Actual repair costs may be charged for damage."
+      ],
+      fan: ["Heating & A/C", "Use the wall thermostat for heating and the remote for the A/C. Turn them off when you go out."],
+      fanHeater: ["Heating & A/C", "This unit uses an individual heater. Turn it on and set your temperature. Turn it off when you go out."],
+      washer: ["Washer", "In-unit washer: close the door → power → choose a course → start. Detergent goes in the left drawer."],
+      parkFree: "Free parking · first come",
+      parkOne: "1 free parking space",
+      parkRegister: "Free · register at the office",
+      elevNone: "No elevator",
+      elevYes: "Elevator",
+      amenityNo: "No toiletries",
+      amenityYes: "Toiletries provided",
+      wifiTitle: "Wi-Fi",
+      ssid: "SSID",
+      pw: "Password",
+      wifiNote: "Free Wi-Fi is provided. Your actual SSID and password arrive by text on arrival day — the values below are a demo.",
+      facTitle: "Facilities",
+      facRows: ["Parking", "Elevator", "Toiletries"],
+      trashTitle: "Waste & Recycling",
+      trash: [
+        ["General", "Clear bag to the building's bin area"],
+        ["Recycling", "Blue bag · rinse and remove labels"],
+        ["Food", "Drain well, food bin only (no bags)"],
+        ["Where", "Bin location is posted in the 1st floor lobby"]
+      ],
+      helpTitle: "24h Emergency",
+      helpBody: "For door lock, leak or heating issues, contact KYL Concierge. Average reply within 10 minutes.",
+      helpNum: "02-0000-0000",
+      helpNote: "Sample number · replaced with the concierge line in operation."
+    },
+    jp: {
+      copy: "コピー", copied: "コピー済", selectHint: "長押ししてコピーしてください",
+      checkout: "CHECK-OUT 11:00",
+      lockTitle: "非対面チェックイン",
+      lockSmall: "入室方法は<br>確定メールで案内",
+      steps: [
+        "予約確定メッセージに記載の入室方法をご確認ください。",
+        "共同玄関の暗証番号を入力し、部屋のドアロックに4桁を入力してください。",
+        "チェックアウトは午前11時までです。施錠して退出してください。"
+      ],
+      tips: [
+        "室内での喫煙・ペット・パーティー・強い臭いの調理は禁止です。違反時は退去と保証金没収となります。",
+        "設備の破損は実費を請求する場合があります。"
+      ],
+      fan: ["冷暖房", "壁の温度調節器で暖房、リモコンでエアコンを調整してください。外出時は電源を切ってください。"],
+      fanHeater: ["冷暖房", "個別ヒーター方式です。電源を入れて温度を設定してください。外出時は切ってください。"],
+      washer: ["洗濯機", "室内洗濯機：ドアを閉める → 電源 → コース選択 → スタート。洗剤は左の引き出しへ。"],
+      parkFree: "無料駐車 · 先着順",
+      parkOne: "無料駐車1台",
+      parkRegister: "無料 · 管理事務所で登録",
+      elevNone: "エレベーターなし",
+      elevYes: "エレベーターあり",
+      amenityNo: "アメニティなし",
+      amenityYes: "アメニティあり",
+      wifiTitle: "Wi-Fi",
+      ssid: "SSID",
+      pw: "パスワード",
+      wifiNote: "無料Wi-Fiがあります。実際のSSID・パスワードは入室当日にSMSでお知らせします。下記はデモ用の値です。",
+      facTitle: "施設・利用案内",
+      facRows: ["駐車", "エレベーター", "アメニティ"],
+      trashTitle: "ゴミの分別",
+      trash: [
+        ["一般", "透明な袋に入れ、建物の集積所へ"],
+        ["リサイクル", "青い袋 · ラベルをはがしてすすいで"],
+        ["生ゴミ", "水気を切って専用容器へ（袋ごと不可）"],
+        ["場所", "集積所は1階の案内表示をご確認ください"]
+      ],
+      helpTitle: "24時間緊急連絡",
+      helpBody: "ドアロック・水漏れ・暖房のトラブルはKYLコンシェルジュまで。平均返信10分以内。",
+      helpNum: "02-0000-0000",
+      helpNote: "サンプル番号です · 運用時はコンシェルジュ番号に替わります。"
+    },
+    zh: {
+      copy: "复制", copied: "已复制", selectHint: "请长按复制",
+      checkout: "CHECK-OUT 11:00",
+      lockTitle: "无接触入住",
+      lockSmall: "入户方式<br>以短信通知",
+      steps: [
+        "请查看预订确认短信中的入户方式。",
+        "输入门厅密码后，在房门锁上输入4位密码。",
+        "退房时间为上午11点前，离开时锁好门即可。"
+      ],
+      tips: [
+        "室内禁止吸烟、携带宠物、聚会及烹饪气味浓烈的食物。违规可能被要求退房并没收押金。",
+        "设施损坏可能按实际维修费用收取。"
+      ],
+      fan: ["冷暖空调", "用墙面温控器调节供暖，用遥控器调节空调。外出时请关闭。"],
+      fanHeater: ["冷暖空调", "本房间为独立暖气。开启电源并设定温度，外出时请关闭。"],
+      washer: ["洗衣机", "室内洗衣机：关门 → 电源 → 选择程序 → 开始。洗涤剂放入左侧抽屉。"],
+      parkFree: "免费停车 · 先到先得",
+      parkOne: "免费车位1个",
+      parkRegister: "免费 · 需在管理室登记",
+      elevNone: "无电梯",
+      elevYes: "有电梯",
+      amenityNo: "不提供洗漱用品",
+      amenityYes: "提供洗漱用品",
+      wifiTitle: "Wi-Fi",
+      ssid: "SSID",
+      pw: "密码",
+      wifiNote: "提供免费Wi-Fi。实际SSID与密码将于入住当天短信发送，下方为演示值。",
+      facTitle: "设施与使用",
+      facRows: ["停车", "电梯", "洗漱用品"],
+      trashTitle: "垃圾分类",
+      trash: [
+        ["一般", "装入透明袋，放到楼内垃圾收集处"],
+        ["可回收", "蓝色袋 · 撕掉标签并冲洗"],
+        ["厨余", "沥干水分放入专用容器（勿连袋）"],
+        ["位置", "收集处位置请查看1层指示牌"]
+      ],
+      helpTitle: "24小时紧急联系",
+      helpBody: "门锁、漏水、供暖问题请联系KYL礼宾。平均10分钟内回复。",
+      helpNum: "02-0000-0000",
+      helpNote: "示例号码 · 实际运营时替换为礼宾电话。"
+    }
+  };
+
+  function currentRoom(){
+    var r = null;
+    ROOMS.forEach(function(x){ if (x.id === state.room) r = x; });
+    return r || ROOMS[0];
+  }
+
+  function renderGuideChips(){
+    $("#roomChips").innerHTML = ROOMS.map(function(r){
+      var on = r.id === state.room;
+      return '<button type="button" data-room="' + r.id + '" class="' + (on ? "is-on" : "") + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        r.id.slice(-3) + "<small>" + (r.floor === "반지하" ? "B1" : r.floor) + "</small></button>";
+    }).join("");
+  }
+
+  function renderGuide(){
+    var t = L[state.lang] || L.ko;
+    var r = currentRoom();
+
+    var facts = [
+      (r.parking === "one" ? t.parkOne : r.parking === "register" ? t.parkRegister : t.parkFree),
+      (r.elevator ? t.elevYes : t.elevNone),
+      (r.amenity ? t.amenityYes : t.amenityNo)
+    ];
+
+    $("#gRoomNum").textContent = r.id;
+    $("#gRoomName").textContent = r.name;
+    $("#gRoomSub").textContent = r.bldgFull + " " + r.floor + " · " + r.layout + " · " + r.area;
+    $("#gCheckout").textContent = t.checkout;
+    $("#gAddr").textContent = r.addr;
+    $("#gFacts").innerHTML = facts.map(function(f){ return "<span>" + f + "</span>"; }).join("");
+
+    var fan = r.heater ? t.fanHeater : t.fan;
+
+    $("#guideBody").innerHTML =
+      '<article class="card g-card">' +
+        '<div class="g-head"><span class="g-no">01</span><h4>' + t.lockTitle + '</h4></div>' +
+        '<div class="lockbox"><span class="dots">••••</span><small>' + t.lockSmall + '</small></div>' +
+        '<ol class="steps">' + t.steps.map(function(s){ return "<li>" + s + "</li>"; }).join("") + '</ol>' +
+        '<ul class="tips">' + t.tips.map(function(s){ return "<li>" + s + "</li>"; }).join("") + '</ul>' +
+      '</article>' +
+
+      '<article class="card g-card">' +
+        '<div class="g-head"><span class="g-no">02</span><h4>' + t.wifiTitle + '</h4></div>' +
+        '<div class="wifi">' +
+          '<div class="wr"><span>' + t.ssid + '</span><b>' + r.ssid + '</b></div>' +
+          '<div class="wr"><span>' + t.pw + '</span><b>' + r.pw + '</b>' +
+            '<button type="button" class="copy" data-copy="' + r.pw + '">' + t.copy + '</button></div>' +
+        '</div>' +
+        '<p class="wifi-note">' + t.wifiNote + '</p>' +
+      '</article>' +
+
+      '<article class="card g-card span2">' +
+        '<div class="g-head"><span class="g-no">03</span><h4>' + t.facTitle + '</h4></div>' +
+        '<dl class="appl">' +
+          '<div><dt>' + fan[0] + '</dt><dd>' + fan[1] + '</dd></div>' +
+          '<div><dt>' + t.washer[0] + '</dt><dd>' + t.washer[1] + '</dd></div>' +
+          '<div><dt>' + t.facRows[0] + '</dt><dd>' + facts[0] + '</dd></div>' +
+          '<div><dt>' + t.facRows[1] + '</dt><dd>' + facts[1] + '</dd></div>' +
+          '<div><dt>' + t.facRows[2] + '</dt><dd>' + facts[2] + '</dd></div>' +
+        '</dl>' +
+      '</article>' +
+
+      '<article class="card g-card">' +
+        '<div class="g-head"><span class="g-no">04</span><h4>' + t.trashTitle + '</h4></div>' +
+        '<ul class="trash">' + t.trash.map(function(row){
+          return '<li><b>' + row[0] + '</b><span>' + row[1] + '</span></li>';
+        }).join("") + '</ul>' +
+      '</article>' +
+
+      '<article class="card g-card">' +
+        '<div class="g-head"><span class="g-no">05</span><h4>' + t.helpTitle + '</h4></div>' +
+        '<p class="help-body">' + t.helpBody + '</p>' +
+        '<div class="help-line"><div><span>KYL CONCIERGE</span><b style="display:block;margin-top:4px">' + t.helpNum + '</b></div>' +
+          '<span>24H</span></div>' +
+        '<p class="help-note">' + t.helpNote + '</p>' +
+      '</article>';
+  }
+
+  function setLang(lang){
+    state.lang = lang;
+    ssSet("ui.lang", lang);
+    $$("#langbar button").forEach(function(b){
+      var on = b.getAttribute("data-lang") === lang;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderGuide();
+  }
+
+  function setRoom(id){
+    state.room = id;
+    ssSet("ui.room", id);
+    renderGuideChips();
+    renderGuide();
+  }
+
+  /* ── toast + copy ────────────────────────────────────── */
+  var toastTimer = null;
+  function toast(msg, hold){
+    var el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, hold || 1500);
+  }
+
+  function copyText(text){
+    return Promise.resolve(execCopy(text));
+  }
+
+  function execCopy(text){
+    var ok = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch(e){ ok = false; }
+    return !!ok;
+  }
+
+  function selectNode(el){
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch(e){}
+  }
+
+  /* ── theme ───────────────────────────────────────────── */
+  var THEMES = ["auto", "light", "dark"];
+  var GLYPH = { auto:"◐", light:"☀", dark:"☾" };
+  var theme = ssGet("ui.theme") || "auto";
+
+  function applyTheme(t){
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    else document.documentElement.removeAttribute("data-theme");
+    var btn = $("#themeBtn");
+    btn.textContent = GLYPH[t] || "◐";
+    btn.setAttribute("aria-label", "테마: " + t);
+    ssSet("ui.theme", t);
+  }
+
+  /* ── events ──────────────────────────────────────────── */
+  document.addEventListener("click", function(e){
+    var tab = e.target.closest ? e.target.closest(".tab") : null;
+    if (tab){ setTab(tab.getAttribute("data-tab"), true); return; }
+
+    var cell = e.target.closest ? e.target.closest("[data-goto]") : null;
+    if (cell){
+      setTab("settle", true, true);
+      var card = document.getElementById("room-" + cell.getAttribute("data-goto"));
+      if (card){
+        card.scrollIntoView({ behavior:"smooth", block:"center" });
+        card.classList.add("flash");
+        setTimeout(function(){ card.classList.remove("flash"); }, 1500);
+      }
+      return;
+    }
+
+    var act = e.target.closest ? e.target.closest("#actionList li") : null;
+    if (act){
+      var key = act.getAttribute("data-key");
+      var on = act.getAttribute("aria-pressed") !== "true";
+      lsSet(key, on ? "1" : null);
+      hydrateActions();
+      return;
+    }
+
+    var chk = e.target.closest ? e.target.closest(".chk") : null;
+    if (chk){
+      var ckey = chk.getAttribute("data-key");
+      var con = chk.getAttribute("aria-pressed") !== "true";
+      lsSet(ckey, con ? "1" : null);
+      updateTurnover(chk.getAttribute("data-room"));
+      return;
+    }
+
+    var cp = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (cp){
+      var label = (L[state.lang] || L.ko);
+      var valueEl = cp.parentNode.querySelector("b");
+      copyText(cp.getAttribute("data-copy")).then(function(ok){
+        if (ok){
+          toast(label.copied);
+          var old = cp.textContent;
+          cp.textContent = label.copied;
+          cp.classList.add("ok");
+          setTimeout(function(){ cp.textContent = old; cp.classList.remove("ok"); }, 1500);
+        } else {
+          if (valueEl) selectNode(valueEl);
+          toast(label.selectHint, 2400);
+        }
+      });
+      return;
+    }
+
+    var lang = e.target.closest ? e.target.closest("#langbar button") : null;
+    if (lang){ setLang(lang.getAttribute("data-lang")); return; }
+
+    var chip = e.target.closest ? e.target.closest("#roomChips button") : null;
+    if (chip){ setRoom(chip.getAttribute("data-room")); return; }
+
+    if (e.target.closest && e.target.closest("#themeBtn")){
+      theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+      applyTheme(theme);
+      return;
+    }
+
+    if (e.target.closest && e.target.closest("#simToggle")){
+      var body = $("#simBody");
+      var btn = $("#simToggle");
+      var open = btn.getAttribute("aria-expanded") === "true";
+      body.hidden = open;
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      btn.textContent = open ? "펼치기" : "접기";
+      return;
+    }
+  });
+
+  function paintRange(el){
+    var min = parseFloat(el.min), max = parseFloat(el.max), v = parseFloat(el.value);
+    el.style.setProperty("--p", ((v - min) / (max - min) * 100).toFixed(1) + "%");
+  }
+
+  function bindRange(el, onChange){
+    paintRange(el);
+    el.addEventListener("input", function(){
+      paintRange(el);
+      onChange(parseFloat(el.value));
+      update();
+    });
+  }
+
+  /* ── init ────────────────────────────────────────────── */
+  applyTheme(theme);
+  renderRooms();
+  renderBars();
+  update();
+  renderActions();
+  renderTurnovers();
+  renderGuideChips();
+  setLang(state.lang);
+  setTab(state.tab, false);
+
+  bindRange($("#baseRange"), function(v){ state.base = v; });
+  bindRange($("#bonusRange"), function(v){ state.bonusPct = v; });
+  bindRange($("#directRange"), function(v){ state.directPct = v; });
+})();
+</script>
+</body>
+</html>
